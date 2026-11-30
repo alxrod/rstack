@@ -18,6 +18,22 @@ verifies the plan.
 
 ## Install
 
+### Link into a project from one shared clone
+
+Keep one clone of this repository and link its skills and rules into each
+project, so a single `git pull` updates every project that uses `rstack`:
+
+```sh
+[ -d ~/git/rstack ] || git clone https://github.com/alxrod/rstack ~/git/rstack
+~/git/rstack/scripts/link.sh /path/to/project
+```
+
+`link.sh` symlinks every skill into the project's `.agents/skills/`,
+`.claude/skills/` and `.cursor/skills/`, and every rule into `.cursor/rules/`.
+The links point at your clone, so gitignore those four directories in the
+project. Rerun it after a pull to pick up added or removed skills; it never
+overwrites a copied skill (delete the copy first).
+
 ### Cursor
 
 Add `alxrod/rstack` as a plugin marketplace and install the `rstack` plugin
